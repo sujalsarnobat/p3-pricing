@@ -1,0 +1,1 @@
+{"rules":[{"id":"X","type":"bogo","buy":{"target":{"skus":["SHIRT"]},"qty":2},"get":{"target":{"skus":["CAP"]},"qty":1}},{"id":"Y","type":"percent_off","target":{"skus":["SHIRT"]},"percent":40}]}

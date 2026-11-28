@@ -1,0 +1,35 @@
+from datetime import datetime, timezone
+from time import perf_counter
+from uuid import UUID
+from fastapi import APIRouter, Body, Response, HTTPException
+from app.config import SEARCH_MAX_NODES
+from app.engine.model import build_cart, Facts, ValidationFailure
+from app.engine.price import price
+from app.ruleset_cache import cache
+from app.store.db import pool
+from app.store.quotes import save_quote, get_quote
+router = APIRouter(prefix='/quotes')
+
+@router.post('',status_code=201)
+def create(response:Response,body:dict=Body(...)):
+    for key in ('customer_id','branch_id'):
+        if not isinstance(body.get(key),str) or not body[key]:
+            raise ValidationFailure([f'{key}: must be a non-empty string'])
+    cart=build_cart(body.get('lines'))
+    snap=cache.current
+    if snap is None:
+        raise HTTPException(503,'Snapshot unavailable')
+    facts=Facts(branch_id=body['branch_id'],month=datetime.now(timezone.utc).strftime('%Y-%m'))
+    start=perf_counter()
+    result=price(cart,snap,facts,SEARCH_MAX_NODES)
+    response.headers['X-Pricing-Ms']=f'{(perf_counter()-start)*1000:.3f}'
+    with pool.connection() as c:
+        return save_quote(c,body['customer_id'],body['branch_id'],snap.version,body['lines'],facts.to_dict(),result)
+
+@router.get('/{quote_id}')
+def get(quote_id:UUID):
+    with pool.connection() as c:
+        row=get_quote(c,quote_id)
+    if row is None:
+        raise HTTPException(404,'Quote not found')
+    return row
