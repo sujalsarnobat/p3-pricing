@@ -127,6 +127,23 @@ class Cart:
         return sum(u.price for u in self.units)
 
 
+@dataclass(frozen=True)
+class App:
+    """One way a rule can apply: a set of units and the saving it produces."""
+    rule_id: str
+    priority: int
+    group: str | None
+    unit_indices: tuple[int, ...]      # ascending
+    mask: int                          # bitmask over unit indices
+    saving: int
+    unit_savings: tuple[int, ...]      # aligned with unit_indices, sums to saving
+
+    @property
+    def key(self) -> tuple:
+        """Global candidate order: biggest saving, then priority, then rule id, then units."""
+        return (-self.saving, -self.priority, self.rule_id, self.unit_indices)
+
+
 def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 

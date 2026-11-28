@@ -8,3 +8,8 @@
   there, so a rule that fails a condition can still be reported as `condition_failed:*` in the trace.
 - Facts carry `branch_id` so `conditions.branch_in` can be evaluated without touching the DB in the engine.
 - An empty cart (no lines) is rejected with 422.
+- Candidate `unit_indices` are ascending and `unit_savings` is aligned with them. Bogo "buy" units and bundle units
+  that carry no saving still sit in the app's mask so they cannot be reused.
+- Bundle: each component's pool excludes ALL units in earlier components' pools (not only the units actually used).
+- Bogo different targets: the get pool excludes every unit that matches the buy target.
+- Bundle saving is spread over its units by unit price with `money.spread` (ties to last unit).
