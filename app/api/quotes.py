@@ -1,15 +1,19 @@
 from time import perf_counter
 from uuid import UUID
 from fastapi import APIRouter, Body, Response, HTTPException
+from fastapi.responses import JSONResponse
+from datetime import datetime
+from app.pricing_cache import PricingCache
+from app.config import PRICING_CACHE_ENTRIES
 from app.config import SEARCH_MAX_NODES
 from app.engine.model import build_cart, ValidationFailure
-from app.engine.price import price
 from app.engine.replay import replay_quote
 from app.ruleset_cache import cache
 from app.store.db import pool
 from app.store.quotes import save_quote, get_quote
 from app.store.facts import fetch_facts
 router = APIRouter(prefix='/quotes')
+pricing_cache = PricingCache(PRICING_CACHE_ENTRIES)
 
 @router.post('',status_code=201)
 def create(response:Response,body:dict=Body(...)):
@@ -23,10 +27,15 @@ def create(response:Response,body:dict=Body(...)):
     with pool.connection() as c:
         facts=fetch_facts(c,body['customer_id'],body['branch_id'],cart,snap)
     start=perf_counter()
-    result=price(cart,snap,facts,SEARCH_MAX_NODES)
+    result, hit = pricing_cache.evaluate(cart,snap,facts,SEARCH_MAX_NODES)
     response.headers['X-Pricing-Ms']=f'{(perf_counter()-start)*1000:.3f}'
+    response.headers['X-Pricing-Cache'] = 'HIT' if hit else 'MISS'
     with pool.connection() as c:
-        return save_quote(c,body['customer_id'],body['branch_id'],snap.version,body['lines'],{**facts.to_dict(), 'search_max_nodes': SEARCH_MAX_NODES},result)
+        row = save_quote(c,body['customer_id'],body['branch_id'],snap.version,body['lines'],{**facts.to_dict(), 'search_max_nodes': SEARCH_MAX_NODES},result)
+    # Avoid FastAPI recursively walking the large, already JSON-compatible result.
+    # Only the top-level UUIDs and database timestamps require conversion.
+    content = {k: (v.isoformat() if isinstance(v, datetime) else str(v) if isinstance(v, UUID) else v) for k,v in row.items()}
+    return JSONResponse(content, status_code=201, headers=dict(response.headers))
 
 @router.get('/{quote_id}')
 def get(quote_id:UUID):

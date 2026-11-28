@@ -30,7 +30,7 @@ def summary(values):
 
 async def load(body, version, rate, seconds, max_connections=128):
     end_to_end, pricing, nodes, budgets = [], [], [], set()
-    errors = Counter(); truncated = 0
+    errors = Counter(); cache_status = Counter(); truncated = 0
     sem = asyncio.Semaphore(max_connections)
     count = round(rate*seconds)
     async with httpx.AsyncClient(timeout=15, limits=httpx.Limits(max_connections=max_connections, max_keepalive_connections=max_connections)) as client:
@@ -56,6 +56,7 @@ async def load(body, version, rate, seconds, max_connections=128):
                     budget=q['facts']['search_max_nodes']
                     end_to_end.append(elapsed); pricing.append(pm); nodes.append(n); budgets.add(budget)
                     truncated+=int(tr)
+                    cache_status[response.headers.get('X-Pricing-Cache', 'UNREPORTED')]+=1
             except Exception as exc:
                 errors[f'{type(exc).__name__}: {str(exc)[:180]}']+=1
         tasks=[]
@@ -66,7 +67,7 @@ async def load(body, version, rate, seconds, max_connections=128):
             tasks.append(asyncio.create_task(one(due)))
         await asyncio.gather(*tasks)
         duration=time.perf_counter()-start
-    return {'end_to_end':end_to_end,'pricing':pricing,'nodes':nodes,'budgets':budgets,'errors':errors,'truncated':truncated,'count':count,'duration':duration}
+    return {'end_to_end':end_to_end,'pricing':pricing,'nodes':nodes,'budgets':budgets,'errors':errors,'truncated':truncated,'cache_status':cache_status,'count':count,'duration':duration}
 
 
 def profile(rules, lines, budget):
@@ -93,7 +94,7 @@ def main():
             result=asyncio.run(load(body,version,a.rate,a.seconds))
         e=result['end_to_end']; pr=result['pricing']; n=result['nodes']; errors=result['errors']; budgets=result['budgets']
         failed=bool(errors) or len(e)!=result['count'] or not e or percentile(e,95)>=50
-        parts.extend([f'Ruleset version: {version}; observed search budgets: {sorted(budgets)}',f'Scheduled: {result["count"]}; successful: {len(e)}; errors: {sum(errors.values())}; elapsed: {result["duration"]:.3f} s; achieved throughput: {len(e)/result["duration"]:.2f} successful requests/s',f'End-to-end: {summary(e)}',f'Pricing-only: {summary(pr)}',f'Search nodes: min={min(n)}, mean={statistics.mean(n):.1f}, max={max(n)}' if n else 'Search nodes: no samples',f'Truncated: {result["truncated"]}/{len(e)} successful quotes',f'Errors: {dict(errors)}',f'Latency target: {"FAIL" if failed else "PASS"}'])
+        parts.extend([f'Ruleset version: {version}; observed search budgets: {sorted(budgets)}',f'Scheduled: {result["count"]}; successful: {len(e)}; errors: {sum(errors.values())}; elapsed: {result["duration"]:.3f} s; achieved throughput: {len(e)/result["duration"]:.2f} successful requests/s',f'End-to-end: {summary(e)}',f'Pricing-only: {summary(pr)}',f'Search nodes: min={min(n)}, mean={statistics.mean(n):.1f}, max={max(n)}' if n else 'Search nodes: no samples',f'Truncated: {result["truncated"]}/{len(e)} successful quotes',f'Pricing cache status: {dict(result["cache_status"])}',f'Errors: {dict(errors)}',f'Latency target: {"FAIL" if failed else "PASS"}'])
         if failed:
             parts.extend(['## Local pure-engine profile (not server wall-clock timing)','```text',profile(rules,lines,max(budgets,default=500)),'```','Next steps: inspect queueing, DB latency, CPU contention and truncation; tune budget only if golden and oracle checks remain green.'])
     except Exception as exc:

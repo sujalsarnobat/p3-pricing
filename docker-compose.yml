@@ -6,6 +6,7 @@ x-app: &app
   environment: &env
     DATABASE_URL: postgresql://pricing:pricing@postgres:5432/pricing
     CLAIM_TTL_SECONDS: "900"
+    PRICING_CACHE_ENTRIES: "${PRICING_CACHE_ENTRIES:-128}"
     SEARCH_MAX_NODES: "${SEARCH_MAX_NODES:-500}"
   healthcheck:
     test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/readyz')"]
