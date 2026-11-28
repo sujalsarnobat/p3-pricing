@@ -1,4 +1,20 @@
-﻿commit 3cb61827b936f8314565e3eb575abccddcd024d5
+﻿commit bfbdded811a120dc75b33e0a8f885b6b63b00a4c
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 22:00:30 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 22:00:30 +0530
+
+    fix: exact decimal percentage parsing
+
+commit fb6e14d9f4c019cb46abe56e5dc8b13861e409e4
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:59:50 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:59:50 +0530
+
+    docs: update final commit history
+
+commit 3cb61827b936f8314565e3eb575abccddcd024d5
 Author:     Sujal Sarnobat <sujalsarnobat@example.com>
 AuthorDate: 2026-11-28 19:59:48 +0530
 Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
