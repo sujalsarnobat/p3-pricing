@@ -21,3 +21,7 @@
 
 ### M7 replay budget
 New quotes persist the search node budget alongside customer facts, so replay is stable if the environment budget changes. Older M6 quotes without this field assume the original default of 20,000 nodes; quotes made with a custom M6 budget may not match.
+
+## M8
+- Duplicate redeems serialize on the original quote row; claim uniqueness uses the conditional upsert. Failed attempts roll back the tentative child quote as well as claims.
+- Expired reservations can be reclaimed without a reaper; confirmation rejects expired reservations. Confirmed redemptions cannot be released. Visit month uses UTC confirmation time. Live TTL and race verification remain required.

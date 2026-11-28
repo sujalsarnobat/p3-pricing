@@ -1,14 +1,14 @@
-from datetime import datetime, timezone
 from time import perf_counter
 from uuid import UUID
 from fastapi import APIRouter, Body, Response, HTTPException
 from app.config import SEARCH_MAX_NODES
-from app.engine.model import build_cart, Facts, ValidationFailure
+from app.engine.model import build_cart, ValidationFailure
 from app.engine.price import price
 from app.engine.replay import replay_quote
 from app.ruleset_cache import cache
 from app.store.db import pool
 from app.store.quotes import save_quote, get_quote
+from app.store.facts import fetch_facts
 router = APIRouter(prefix='/quotes')
 
 @router.post('',status_code=201)
@@ -20,7 +20,8 @@ def create(response:Response,body:dict=Body(...)):
     snap=cache.current
     if snap is None:
         raise HTTPException(503,'Snapshot unavailable')
-    facts=Facts(branch_id=body['branch_id'],month=datetime.now(timezone.utc).strftime('%Y-%m'))
+    with pool.connection() as c:
+        facts=fetch_facts(c,body['customer_id'],body['branch_id'],cart,snap)
     start=perf_counter()
     result=price(cart,snap,facts,SEARCH_MAX_NODES)
     response.headers['X-Pricing-Ms']=f'{(perf_counter()-start)*1000:.3f}'

@@ -7,7 +7,7 @@ from app import config
 from app.engine.model import ValidationFailure
 from app.store.db import pool,migrate
 from app.ruleset_cache import cache
-from app.api import rulesets, quotes
+from app.api import rulesets, quotes, redemptions
 
 @asynccontextmanager
 async def lifespan(app):
@@ -23,6 +23,7 @@ async def lifespan(app):
 app=FastAPI(title='Promotion & Pricing Engine',lifespan=lifespan)
 app.include_router(rulesets.router)
 app.include_router(quotes.router)
+app.include_router(redemptions.router)
 
 @app.exception_handler(ValidationFailure)
 async def validation(request:Request,exc:ValidationFailure):
@@ -30,7 +31,7 @@ async def validation(request:Request,exc:ValidationFailure):
 
 @app.exception_handler(HTTPException)
 async def http_error(request:Request,exc:HTTPException):
-    return JSONResponse(status_code=exc.status_code,content={'error':{'code':{404:'NOT_FOUND',503:'DB_UNAVAILABLE'}.get(exc.status_code,'VALIDATION'),'message':str(exc.detail)}})
+    return JSONResponse(status_code=exc.status_code,content={'error':{'code':{404:'NOT_FOUND',409:'CLAIM_LOST',503:'DB_UNAVAILABLE'}.get(exc.status_code,'VALIDATION'),'message':str(exc.detail)}})
 
 @app.exception_handler(OperationalError)
 @app.exception_handler(PoolTimeout)
