@@ -1,4 +1,28 @@
-﻿commit f000d008b076f8268e86d18e47a7cd0ca0837672
+﻿commit 3cb61827b936f8314565e3eb575abccddcd024d5
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:59:48 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:59:48 +0530
+
+    chore: final M13 regression and performance reports
+
+commit d071510ed471e785a89a6fc14fdd986935bf4836
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:47:10 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:47:10 +0530
+
+    perf: optimize pricing cache and quote persistence
+
+commit 0868eb1e066ba3e23d199739ffcaebbb03579ebb
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:40:25 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:40:25 +0530
+
+    docs: include commit history for submission
+
+commit f000d008b076f8268e86d18e47a7cd0ca0837672
 Author:     Sujal Sarnobat <sujalsarnobat@example.com>
 AuthorDate: 2026-11-28 19:40:03 +0530
 Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
