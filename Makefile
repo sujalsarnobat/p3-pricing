@@ -6,6 +6,6 @@ down:
 test:
 	python -m pytest -q
 harness:
-	python harness/run_all.py
+	python -m harness.run_all
 lint:
 	python -m compileall -q app

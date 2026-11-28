@@ -25,3 +25,8 @@ New quotes persist the search node budget alongside customer facts, so replay is
 ## M8
 - Duplicate redeems serialize on the original quote row; claim uniqueness uses the conditional upsert. Failed attempts roll back the tentative child quote as well as claims.
 - Expired reservations can be reclaimed without a reaper; confirmation rejects expired reservations. Confirmed redemptions cannot be released. Visit month uses UTC confirmation time. Live TTL and race verification remain required.
+
+## M9 live harness
+- Existing two-replica Compose and nginx configuration retained. Run the harness from the host with Docker Compose available; database fixtures and invariant scans use `docker compose exec -T postgres psql`, avoiding a public DB port. Run on a disposable test stack, not production.
+- The tiny-node-budget golden fixture is checked locally at its requested budget and via HTTP at the actual server budget; no test-only API override is added. The other 39 expected totals are checked via HTTP. TTL race is exercised by expiring the reservation timestamps in the test database, not by waiting 900 seconds.
+- The harness restores the original published ruleset after each scenario but retains test quotes, versions and claims for audit. `REPORT.md` is generated only by actual runs.
