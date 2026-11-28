@@ -1,12 +1,16 @@
-from fastapi import APIRouter, Body, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from app.api.exact_json import decimal_body, json_compatible, OBJECT_BODY
+from app.engine.compile import compile_rules
 from app.store.db import pool
 from app.store import rulesets
 router = APIRouter(prefix='/rulesets')
 
-@router.post('', status_code=201)
-def create(body: dict = Body(...)):
+@router.post('', status_code=201, openapi_extra=OBJECT_BODY)
+def create(body: dict = Depends(decimal_body)):
+    raw = body.get('rules')
+    compile_rules(raw, 0)  # Validate original types before normalizing for JSONB.
     with pool.connection() as c:
-        version = rulesets.insert_ruleset(c,body.get('rules'))
+        version = rulesets.insert_ruleset(c, json_compatible(raw))
     return {'version':version}
 
 @router.get('/current')

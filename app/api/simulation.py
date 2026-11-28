@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Body, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from app.api.exact_json import decimal_body, OBJECT_BODY
 from app.engine.compile import compile_rules
 from app.engine.simulate import parse_request, simulate_quotes
 from app.ruleset_cache import cache
@@ -8,8 +9,8 @@ from app.store.quotes import simulation_quotes
 router = APIRouter()
 
 
-@router.post('/simulate')
-def simulate(body: dict = Body(...)):
+@router.post('/simulate', openapi_extra=OBJECT_BODY)
+def simulate(body: dict = Depends(decimal_body)):
     ids = parse_request(body)
     if 'rules' in body:
         snapshot = compile_rules(body['rules'], 0)
