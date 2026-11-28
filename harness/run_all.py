@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 def main():
     report=Path(__file__).with_name('REPORT.md'); parts=['# Live harness report',datetime.now(timezone.utc).isoformat()]; failed=False
-    for name in ('golden_run','determinism','publish_mid_load','redeem_race','invariants'):
+    for name in ('golden_run','determinism','publish_mid_load','redeem_race','load_p95','invariants'):
         print('Running '+name,flush=True)
         p=subprocess.run([sys.executable,'-m','harness.'+name],capture_output=True,text=True)
         output=p.stdout+p.stderr; print(output,flush=True); failed|=p.returncode!=0
