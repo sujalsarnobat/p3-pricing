@@ -1,4 +1,20 @@
-﻿commit bfbdded811a120dc75b33e0a8f885b6b63b00a4c
+﻿commit b93e690bc2a34022c5af6633fd19ff938b25a9b5
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 22:05:59 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 22:05:59 +0530
+
+    docs: finalize architecture and design documentation
+
+commit 6c43b0990210a8aba4f980976568338e3e641506
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 22:04:14 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 22:04:14 +0530
+
+    docs: final commit history
+
+commit bfbdded811a120dc75b33e0a8f885b6b63b00a4c
 Author:     Sujal Sarnobat <sujalsarnobat@example.com>
 AuthorDate: 2026-11-28 22:00:30 +0530
 Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
