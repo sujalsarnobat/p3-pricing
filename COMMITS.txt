@@ -1,0 +1,135 @@
+﻿commit f000d008b076f8268e86d18e47a7cd0ca0837672
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:40:03 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:40:03 +0530
+
+    chore: final validation and submission readiness
+
+commit d0761c54452d2d65327bc148621ebd7480c70814
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:22:37 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:22:37 +0530
+
+    feat: rule simulation
+
+commit 7dd9e8792c8eaff4404b7da2311bc5895f80306b
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:18:31 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:18:31 +0530
+
+    docs: design, readme and refund API
+
+commit 750ed2b13ff766da513df358824cbce20db24df4
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:13:11 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:13:11 +0530
+
+    perf: benchmark and optimize search budget
+
+commit b10d7b979c8860af39937f948a5cd4b219ee1ae6
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:08:16 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:08:16 +0530
+
+    feat: two replicas and harness
+
+commit 9f9bc7eedcd3006574d346d925c50ae1a781e551
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:06:19 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:06:19 +0530
+
+    feat: once-per-30-days claims
+
+commit 54e75140e8a1a8bd8384d9243ee682a871b2dbfe
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:03:13 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:03:13 +0530
+
+    feat: quote replay
+
+commit b3797232a08ed0d5d1443c9a242feb80c698f080
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 19:01:17 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 19:01:17 +0530
+
+    feat: versioned rulesets, quotes API
+
+commit 0cd587ec102073c2c2ce20f20d5c9d6ed2b65395
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:32:41 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:32:41 +0530
+
+    test: golden pack and oracle cross-check
+
+commit a0cc7708de94503b363d34a712bd475e36565d7b
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:28:20 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:28:20 +0530
+
+    feat: best-price search with deterministic tie-break
+
+commit 0a960f91eb25eec5fbf3bc88321b14d06c324798
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:22:43 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:22:43 +0530
+
+    feat: candidate applications for all rule types
+
+commit 3ed722628425c89e17b1c9de7aab94dd6479b8a0
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:20:02 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:20:02 +0530
+
+    feat: rule compiler and index
+
+commit bc71f689aad1a91faa40a17eb1a7727195a9ce55
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:16:24 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:16:24 +0530
+
+    feat: exact spread and money helpers
+
+commit 4cdf69fa60869a599cd8d61aaf1df4f9df6e8242
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:15:30 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:15:30 +0530
+
+    feat: exact spread and money helpers
+
+commit 4c21ca6c86c28adb6d91c4b057c04284b062c4fd
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 17:15:28 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 17:15:28 +0530
+
+    chore: scaffold, plan, design skeleton naming the hard core
+
+commit 208f938cb8e434b6a534642a6707a7762c665793
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 16:36:01 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 16:36:01 +0530
+
+    chore: add plan
+
+commit 4e4eea30d0e24758eae2c1e39b977d19bb471778
+Author:     Sujal Sarnobat <sujalsarnobat@example.com>
+AuthorDate: 2026-11-28 16:31:15 +0530
+Commit:     Sujal Sarnobat <sujalsarnobat@example.com>
+CommitDate: 2026-11-28 16:31:15 +0530
+
+    chore: plan
