@@ -13,3 +13,8 @@
 - Bundle: each component's pool excludes ALL units in earlier components' pools (not only the units actually used).
 - Bogo different targets: the get pool excludes every unit that matches the buy target.
 - Bundle saving is spread over its units by unit price with `money.spread` (ties to last unit).
+- Search tie-break is evaluated per connected component when the order layer cannot apply (components are solved
+  independently); with an active order layer it is evaluated globally. Both are deterministic.
+- Components also join apps that share an exclusivity group or a `max_uses_per_order` rule, not only shared units.
+- Node budget is shared across components in deterministic order; once spent, later components return their greedy incumbent.
+- `price()` asserts the line-sum invariants before returning (an invariant bug must fail loudly, not leak a bad quote).
