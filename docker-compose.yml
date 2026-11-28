@@ -1,0 +1,52 @@
+x-app: &app
+  build: .
+  depends_on:
+    postgres:
+      condition: service_healthy
+  environment: &env
+    DATABASE_URL: postgresql://pricing:pricing@postgres:5432/pricing
+    CLAIM_TTL_SECONDS: "900"
+    SEARCH_MAX_NODES: "20000"
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: pricing
+      POSTGRES_PASSWORD: pricing
+      POSTGRES_DB: pricing
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pricing -d pricing"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app1:
+    <<: *app
+    environment:
+      <<: *env
+      REPLICA_ID: app1
+    ports: ["8081:8000"]
+
+  app2:
+    <<: *app
+    environment:
+      <<: *env
+      REPLICA_ID: app2
+    ports: ["8082:8000"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports: ["8080:80"]
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
