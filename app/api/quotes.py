@@ -46,3 +46,15 @@ def replay(quote_id: UUID):
     if snapshot is None:
         raise HTTPException(503, 'Historical ruleset unavailable')
     return replay_quote(row, snapshot)
+
+@router.get('/{quote_id}/lines/{line_id}/refund')
+def refund(quote_id: UUID, line_id: str, qty: int | None = None):
+    from app.engine.refund import line_refund
+    with pool.connection() as c:
+        row = get_quote(c, quote_id)
+    if row is None:
+        raise HTTPException(404, 'Quote not found')
+    for line in row['result']['lines']:
+        if line['line_id'] == line_id:
+            return {'quote_id': quote_id, **line_refund(line, qty)}
+    raise HTTPException(404, 'Line not found')
