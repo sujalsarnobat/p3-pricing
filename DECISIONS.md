@@ -18,3 +18,6 @@
 - Components also join apps that share an exclusivity group or a `max_uses_per_order` rule, not only shared units.
 - Node budget is shared across components in deterministic order; once spent, later components return their greedy incumbent.
 - `price()` asserts the line-sum invariants before returning (an invariant bug must fail loudly, not leak a bad quote).
+
+### M7 replay budget
+New quotes persist the search node budget alongside customer facts, so replay is stable if the environment budget changes. Older M6 quotes without this field assume the original default of 20,000 nodes; quotes made with a custom M6 budget may not match.

@@ -1,13 +1,10 @@
-import hashlib
 import json
 from psycopg.types.json import Jsonb
 from app.engine.compile import compile_rules
+from app.engine.replay import digest
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
-
-def digest(value):
-    return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 def insert_ruleset(c, rules):
     compile_rules(rules, 0)
