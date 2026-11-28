@@ -7,7 +7,7 @@ from app import config
 from app.engine.model import ValidationFailure
 from app.store.db import pool,migrate
 from app.ruleset_cache import cache
-from app.api import rulesets, quotes, redemptions
+from app.api import rulesets, quotes, redemptions, simulation
 
 @asynccontextmanager
 async def lifespan(app):
@@ -24,6 +24,7 @@ app=FastAPI(title='Promotion & Pricing Engine',lifespan=lifespan)
 app.include_router(rulesets.router)
 app.include_router(quotes.router)
 app.include_router(redemptions.router)
+app.include_router(simulation.router)
 
 @app.exception_handler(ValidationFailure)
 async def validation(request:Request,exc:ValidationFailure):

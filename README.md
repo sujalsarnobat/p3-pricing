@@ -88,4 +88,15 @@ Money values must be nonnegative integer minor units. Send fractional percent va
 
 Canonical BOGO/bundle chunk generation is not exhaustive; the search can truncate and return a deterministic incumbent. Component-level tie-breaking is deterministic; it is not a proof of global lexicographic equivalence for every decomposed case. The 500-node deployment budget trades search quality for latency. Snapshots refresh approximately every 250 ms plus database/compile delay under healthy operation, not a hard freshness guarantee. Quote API still uses PostgreSQL to persist results; only the pricing function is I/O-free. No auth, tax, multi-currency, payments, cumulative returns ledger, persistent named volume or automatic reaper. Quantity refund estimates use equal combined discount shares, not exact historical unit-level allocations. TTL is sufficient for reclaiming expired reservations even without a reaper. The live benchmark must be measured on the target environment.
 
-Next week: exhaustive unit-class candidate enumeration, stronger tie-break proof, stateful and dense-load optimization, explicit time windows, authentication, metrics/alerts, persistent volume and migration management, returns ledger, and simulation UI/API. See `DECISIONS.md` for implementation tradeoffs.
+Next week: exhaustive unit-class candidate enumeration, stronger tie-break proof, stateful and dense-load optimization, explicit time windows, authentication, metrics/alerts, persistent volume and migration management, returns ledger, and simulation UI. See `DECISIONS.md` for implementation tradeoffs.
+
+## Optional promotion simulation (M12)
+
+`POST /simulate` compares stored quote totals with hypothetical prices using the original cart, customer facts and recorded search budget. It never publishes rules, creates quotes or reserves claims.
+
+```powershell
+$draft = @{ rules = @(); quote_ids = @($q.id) } | ConvertTo-Json -Depth 10
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/simulate -ContentType application/json -Body $draft
+```
+
+Supply exactly one of `rules` (inline draft, reported as version 0) or `version` (existing published or unpublished ruleset), and exactly one of `quote_ids` or `last_n` (1–200). A missing quote/version returns 404. The result includes per-quote old/new totals, delta (`new_total - old_total`), truncation flags, and aggregate counts and totals. Latest quotes are ordered by creation timestamp and ID, and include repriced children. Stored facts are intentionally not refreshed; new stateful offers may lack historical eligibility information, so this is a what-if estimate rather than a forecast. No changes are saved.
